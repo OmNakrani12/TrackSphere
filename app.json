@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "TrackSphere",
-    "slug": "TrackSphere",
+    "slug": "tracksphere",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -11,6 +11,11 @@
     "ios": {
       "supportsTablet": true
     },
+    "config": {
+      "googleMaps": {
+        "apiKey": "AIzaSyB-DEylZ-FnM_G052dP-6x0efmU2d6dKSk"
+      }
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -19,7 +24,22 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.omnakrani12.TrackSphere",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyB-DEylZ-FnM_G052dP-6x0efmU2d6dKSk"
+        }
+      }
     },
     "web": {
       "output": "static",
@@ -38,11 +58,18 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": false
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b7efc2b1-5411-4d55-837e-bad797843f80"
+      }
     }
   }
 }

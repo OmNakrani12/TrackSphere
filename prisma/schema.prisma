@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./route_tracker.db"
+}
+
+model Trip {
+  id            String   @id @default(uuid())
+
+  startTime     DateTime
+  endTime       DateTime?
+
+  totalDistance Float    @default(0)
+
+  avgSpeed      Float    @default(0)
+
+  maxSpeed      Float    @default(0)
+
+  duration      Int      @default(0)
+
+  pointCount    Int      @default(0)
+
+  createdAt     DateTime @default(now())
+
+  points        RoutePoint[]
+}
+
+model RoutePoint {
+  id         Int      @id @default(autoincrement())
+
+  tripId     String
+
+  latitude   Float
+
+  longitude  Float
+
+  speed      Float
+
+  accuracy   Float
+
+  timestamp  DateTime
+
+  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId])
+
+  @@index([timestamp])
+}
